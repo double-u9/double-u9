@@ -1,39 +1,5 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Mohammed Firas (@double-u9): AI systems, computer vision, full stack" />
-
-<img src="assets/typing.svg" width="600" alt="AI agents, vision models, multimodal search, Python and TypeScript" />
-
-<img src="assets/divider.svg" width="100%" alt="" />
-
-<img src="assets/whoami.svg" width="100%" alt="Mohammed Firas Thamer Ibrahim. AI systems developer. Works on agents, computer vision and retrieval. Builds with Python, TypeScript, PyTorch and React." />
-
-<img src="assets/divider.svg" width="100%" alt="" />
-
-### stack
-
-<img src="assets/stack.svg" width="100%" alt="Python, TypeScript, JavaScript, HTML5, PyTorch, OpenCV, Ultralytics YOLO, scikit-learn, NumPy, pandas, Hugging Face, Ollama, FastAPI, Node.js, Express, Prisma, SQLite, Qdrant, Docker, React, Next.js, Vite, Tailwind CSS, Framer Motion, Streamlit" />
-
-<img src="assets/divider.svg" width="100%" alt="" />
-
-### projects
-
-<a href="https://github.com/double-u9/VI"><img src="assets/card-vi.svg" width="400" alt="VI: Iraqi Arabic AI agent for digital wallets" /></a>
-<a href="https://github.com/double-u9/RADIOHEAD"><img src="assets/card-radiohead.svg" width="400" alt="Radiohead Discography: fan-made interactive discography with a player, visualizer and synced lyrics" /></a>
-<a href="https://github.com/double-u9/Checkmate"><img src="assets/card-checkmate.svg" width="400" alt="Checkmate: reads a chessboard from a camera and explains the best move" /></a>
-<a href="https://github.com/double-u9/SMART_LEGAL_ADVISOR"><img src="assets/card-legal.svg" width="400" alt="Smart Legal Advisor: Iraqi law answers with citations" /></a>
-<a href="https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine"><img src="assets/card-nova.svg" width="400" alt="Nova: product search by text, image, or both" /></a>
-<a href="https://github.com/double-u9/KINO"><img src="assets/card-kino.svg" width="400" alt="KINO: a private vault for movies, series, anime and music" /></a>
-<a href="https://github.com/double-u9/PULSE"><img src="assets/card-pulse.svg" width="400" alt="PULSE: machine learning dashboard for market models" /></a>
-<a href="https://github.com/double-u9/Integrated-Digital-Control-for-Aerospace-CNC-Machining"><img src="assets/card-cnc.svg" width="400" alt="Aerospace CNC Control: browser simulator for multi-rate digital control" /></a>
-<a href="https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim"><img src="assets/card-cv088.svg" width="400" alt="Texture Retrieval: finds similar tissue images" /></a>
-
-<img src="assets/divider.svg" width="100%" alt="" />
-
-### build map
-
-<img src="assets/build-map.svg" width="100%" alt="Which areas each project covers: vision, language, retrieval, training, backend and frontend" />
-
-<img src="assets/footer.svg" width="100%" alt="" />
+<a href="https://github.com/double-u9?tab=repositories"><img src="assets/01-line-u9.svg" width="100%" align="top" alt="Mohammed Firas. Line U9: AI agents, computer vision, search. The metro line spells double-u 9 and has nine stops."></a><a href="https://github.com/double-u9?tab=repositories"><img src="assets/02-board.svg" width="100%" align="top" alt="Departure board. Mohammed Firas Thamer Ibrahim, AI systems developer. Agents that act, cameras that read, answers with sources, and apps around them."></a><a href="https://github.com/double-u9/RADIOHEAD"><img src="assets/03-radiohead.svg" width="100%" align="top" alt="Stop 1: Radiohead. A fan-made journey through the whole discography, with a live visualizer and synced lyrics."></a><a href="https://github.com/double-u9/VI"><img src="assets/04-vi.svg" width="100%" align="top" alt="Stop 2: VI. An Iraqi Arabic AI agent for digital wallets: bills, transfers and voice."></a><a href="https://github.com/double-u9/Checkmate"><img src="assets/05-checkmate.svg" width="100%" align="top" alt="Stop 3: Checkmate. Reads a chessboard from a camera, then explains the best move."></a><a href="https://github.com/double-u9/SMART_LEGAL_ADVISOR"><img src="assets/06-legal.svg" width="100%" align="top" alt="Stop 4: Smart Legal Advisor. Answers questions on Iraqi law and cites the book, article and page."></a><a href="https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine"><img src="assets/07-nova.svg" width="100%" align="top" alt="Stop 5: Nova. Finds products by text, by image, or a blend of both."></a><a href="https://github.com/double-u9/KINO"><img src="assets/08-kino.svg" width="100%" align="top" alt="Stop 6: KINO. A private vault for movies, series, anime and music, shared with friends."></a><a href="https://github.com/double-u9/PULSE"><img src="assets/09-pulse.svg" width="100%" align="top" alt="Stop 7: PULSE. Trains market models, compares them, and shows their forecast on one dashboard."></a><a href="https://github.com/double-u9/Integrated-Digital-Control-for-Aerospace-CNC-Machining"><img src="assets/10-cnc.svg" width="100%" align="top" alt="Stop 8: Aerospace CNC. A browser simulator for multi-rate digital control of CNC machining."></a><a href="https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim"><img src="assets/11-texture.svg" width="100%" align="top" alt="Stop 9: Texture Retrieval. Finds look-alike tissue images by texture and color histograms."></a><a href="https://github.com/double-u9?tab=repositories"><img src="assets/12-workshop.svg" width="100%" align="top" alt="Stack. Python, TypeScript, JavaScript, HTML5, FastAPI, Node.js, Express, Prisma, SQLite, Qdrant, Docker, PyTorch, OpenCV, Ultralytics YOLO, scikit-learn, NumPy, pandas, Hugging Face, Ollama, React, Next.js, Vite, Tailwind CSS, Framer Motion, Streamlit"></a><a href="https://github.com/double-u9?tab=repositories"><img src="assets/13-next-stop.svg" width="100%" align="top" alt="Next stop: under construction."></a>
 
 </div>
