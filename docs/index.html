@@ -1,63 +1,241 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mohammed Firas · Line U9</title>
-<meta name="description" content="Mohammed Firas Thamer Ibrahim, AI systems developer. Agents that act, cameras that read, answers with sources, and apps around them.">
-<meta name="theme-color" content="#0c1737">
+<meta name="description" content="Mohammed Firas, AI systems developer. Agents that act, cameras that read, answers with sources, and apps around them. Ride Line U9 through eight projects.">
+<meta name="theme-color" content="#060b1d">
 <meta property="og:title" content="Mohammed Firas · Line U9">
-<meta property="og:description" content="Eight stops lit, one being built. AI agents, computer vision, search.">
-<link rel="stylesheet" href="style.css?v=2">
+<meta property="og:description" content="AI systems developer. Agents that act, cameras that read, answers with sources, and apps around them.">
+<meta property="og:image" content="https://double-u9.github.io/double-u9/og.png">
+<meta property="og:url" content="https://double-u9.github.io/double-u9/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alex-la.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+<link rel="stylesheet" href="style.76a4a468.css">
 </head>
 <body>
-<a class="skip" href="#line">Skip to the line</a>
+<a class="skip" href="#line">Skip to the projects</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
 <header class="bar">
-  <a class="logo" href="./" aria-label="Line U9, home"><span class="roundel" aria-hidden="true">U9</span><span>Mohammed Firas</span></a>
-  <nav aria-label="Page"><a href="#line">Line</a><a href="#hello">Contact</a></nav>
+  <a class="logo" href="#top" aria-label="Mohammed Firas, back to the start"><span class="roundel">U9</span><span class="who">Mohammed Firas</span></a>
+  <nav aria-label="Page">
+    <a href="#line">Work</a><a href="#about">About</a><a href="#hello">Contact</a>
+    <button id="sound" class="sound" type="button" aria-pressed="false" title="Sound starts only when you tap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound off</span></button>
+  </nav>
 </header>
+
+<p class="now" aria-live="polite"><span class="now-dot"></span><span id="nowTxt">Now boarding</span></p>
+<nav class="rail" aria-label="Stops on the line">
+  <a href="#radiohead" style="--c:#ef5b43"><i></i><span>Radiohead</span></a>
+  <a href="#vi" style="--c:#6fe3b4"><i></i><span>VI</span></a>
+  <a href="#checkmate" style="--c:#f7ecd4"><i></i><span>Checkmate</span></a>
+  <a href="#legal" style="--c:#e9c46a"><i></i><span>Legal Advisor</span></a>
+  <a href="#nova" style="--c:#9b8cff"><i></i><span>Nova</span></a>
+  <a href="#kino" style="--c:#ff9a3c"><i></i><span>KINO</span></a>
+  <a href="#pulse" style="--c:#3ddc97"><i></i><span>PULSE</span></a>
+  <a href="#texture" style="--c:#ec8ac0"><i></i><span>Texture Retrieval</span></a>
+  <a href="#traffic" style="--c:#f2b33d" class="soon"><i></i><span>Traffic Signal</span></a>
+</nav>
+
 <main>
-  <section class="hero" aria-labelledby="h1">
-    <p class="kicker"><span class="dot" aria-hidden="true"></span>Now boarding · Line U9</p>
-    <h1 id="h1">Mohammed<br>Firas.</h1>
-    <p class="lead">AI systems developer. Agents that act, cameras that read, answers with sources, and apps around them.</p>
-    <div class="board" role="img" aria-label="Departure board: next stop VI, then Checkmate, then Legal Advisor">
-      <div class="row head"><span>Stop</span><span>Destination</span><span>Status</span></div>
-      <div class="row"><span>01</span><span id="b1">Radiohead</span><span class="ok">Open</span></div>
-      <div class="row"><span>02</span><span id="b2">VI</span><span class="ok">Open</span></div>
-      <div class="row"><span>09</span><span>Smart Traffic Signal</span><span class="soon">Being built</span></div>
+<section class="hero" id="top" data-pose="hero">
+  <img class="flat-hero" src="art/hero.svg" alt="">
+  <div class="hero-in">
+    <p class="kicker"><span class="dot"></span>Line U9 · now boarding</p>
+    <h1><span class="w1">Mohammed</span> <span class="w2">Firas</span></h1>
+    <p class="role">AI systems developer</p>
+    <p class="lead">Agents that act, cameras that read, answers with sources, and apps around them.</p>
+    <p class="cta"><a class="btn" href="#radiohead">Ride the line</a><a class="btn ghost" href="#stops">All stops</a></p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span>Scroll to ride</div>
+</section>
+
+<section class="about" id="about" data-pose="about">
+  <div class="pin"><div class="card wide">
+    <p class="kicker">The driver</p>
+    <h2>Nine stops.<br>One line.</h2>
+    <p class="lead">I'm Mohammed Firas Thamer Ibrahim, an AI systems developer. I build agents that act, cameras that read, answers with sources, and the apps around them.</p>
+    <div class="pillars">
+      <a href="#vi"><b>Agents that act</b><span>VI</span></a>
+      <a href="#checkmate"><b>Cameras that read</b><span>Checkmate · Texture Retrieval · Traffic Signal</span></a>
+      <a href="#legal"><b>Answers with sources</b><span>Legal Advisor · Nova</span></a>
+      <a href="#radiohead"><b>Apps around them</b><span>Radiohead · KINO · PULSE</span></a>
     </div>
-    <p class="cta"><a class="btn" href="#line">Ride the line</a><a class="btn ghost" href="https://github.com/double-u9">GitHub</a></p>
-  </section>
+  </div></div>
+</section>
 
-  <section id="line" class="line" aria-labelledby="lineH">
-    <h2 id="lineH">The line.</h2>
-    <p class="sub">The metro line spells double-u 9 and has nine stops. Eight are lit. The ninth is still being built.</p>
-    <ol class="stops">
-      <li style="--c:#c65a34"><span class="n">01</span><div><h3>Radiohead</h3><p>A fan-made journey through the whole discography, with a live visualizer and synced lyrics. Android app for your own music library.</p><p class="links"><a href="https://double-u9.github.io/RADIOHEAD/">Site</a><a href="https://github.com/double-u9/RADIOHEAD">Code</a></p></div></li>
-      <li style="--c:#2f9ea6"><span class="n">02</span><div><h3>VI</h3><p>An Iraqi Arabic AI agent for digital wallets: bills, transfers and voice.</p><p class="links"><a href="https://double-u9.github.io/VI/">Site</a><a href="https://github.com/double-u9/VI">Code</a></p></div></li>
-      <li style="--c:#f2b33d"><span class="n">03</span><div><h3>Checkmate</h3><p>Reads a chessboard from a camera, then explains the best move.</p><p class="links"><a href="https://double-u9.github.io/Checkmate/">Site</a><a href="https://github.com/double-u9/Checkmate">Code</a></p></div></li>
-      <li style="--c:#2650b8"><span class="n">04</span><div><h3>Legal Advisor</h3><p>Answers questions on Iraqi law and cites the book, article and page.</p><p class="links"><a href="https://double-u9.github.io/SMART_LEGAL_ADVISOR/">Site</a><a href="https://github.com/double-u9/SMART_LEGAL_ADVISOR">Code</a></p></div></li>
-      <li style="--c:#c65a34"><span class="n">05</span><div><h3>Nova</h3><p>Finds products by text, by image, or a blend of both.</p><p class="links"><a href="https://double-u9.github.io/Nova-Vision-Language-Product-Search-Engine/">Site</a><a href="https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine">Code</a></p></div></li>
-      <li style="--c:#2f9ea6"><span class="n">06</span><div><h3>KINO</h3><p>A private vault for movies, series, anime and music, shared with friends.</p><p class="links"><a href="https://double-u9.github.io/KINO/">Site</a><a href="https://github.com/double-u9/KINO">Code</a></p></div></li>
-      <li style="--c:#f2b33d"><span class="n">07</span><div><h3>PULSE</h3><p>Trains market models, compares them, and shows their forecast on one dashboard.</p><p class="links"><a href="https://double-u9.github.io/PULSE/">Site</a><a href="https://github.com/double-u9/PULSE">Code</a></p></div></li>
-      <li style="--c:#2650b8"><span class="n">08</span><div><h3>Texture Retrieval</h3><p>Finds look-alike tissue images by texture and color histograms.</p><p class="links"><a href="https://double-u9.github.io/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim/">Site</a><a href="https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim">Code</a></p></div></li>
-      <li class="soon" style="--c:#8b93a6"><span class="n">09</span><div><h3>Smart Traffic Signal</h3><p>Coming soon. A graduation project still being built: cameras will count the vehicles in each queue, and the light will set its green time to match.</p></div></li>
-    </ol>
-  </section>
+<div id="line">
+<nav class="stops" id="stops" aria-label="All stops">
+  <p class="kicker">All stops</p>
+  <ol>
+    <li><a href="#radiohead" style="--c:#ef5b43"><b>01</b>Radiohead</a></li>
+    <li><a href="#vi" style="--c:#6fe3b4"><b>02</b>VI</a></li>
+    <li><a href="#checkmate" style="--c:#f7ecd4"><b>03</b>Checkmate</a></li>
+    <li><a href="#legal" style="--c:#e9c46a"><b>04</b>Legal Advisor</a></li>
+    <li><a href="#nova" style="--c:#9b8cff"><b>05</b>Nova</a></li>
+    <li><a href="#kino" style="--c:#ff9a3c"><b>06</b>KINO</a></li>
+    <li><a href="#pulse" style="--c:#3ddc97"><b>07</b>PULSE</a></li>
+    <li><a href="#texture" style="--c:#ec8ac0"><b>08</b>Texture Retrieval</a></li>
+    <li><a href="#traffic" style="--c:#f2b33d"><b>09</b>Smart Traffic Signal <em>soon</em></a></li>
+  </ol>
+</nav>
 
-  <section class="stack" aria-labelledby="stackH">
-    <h2 id="stackH">Workshop.</h2>
-    <ul class="tags"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>FastAPI</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>SQLite</li><li>Qdrant</li><li>Docker</li><li>PyTorch</li><li>OpenCV</li><li>Ultralytics YOLO</li><li>scikit-learn</li><li>NumPy</li><li>pandas</li><li>Hugging Face</li><li>Ollama</li><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Framer Motion</li><li>Streamlit</li></ul>
-  </section>
+<section class="stop" id="radiohead" data-pose="s1" data-stop="0" style="--c:#ef5b43">
+  <div class="pin"><article class="card">
+    <p class="no"><span>01</span>Stop one</p>
+    <h2>Radiohead</h2>
+    <p class="one">A fan-made journey through the whole discography, with a live visualizer and synced lyrics.</p>
+    <ul class="facts">
+      <li>Walk the albums in order, with a visualizer that moves to the music.</li>
+      <li>Lyrics that follow the song line by line.</li>
+      <li>An Android app, version 1.0, that plays your own music library.</li>
+    </ul>
+    <p class="links"><a class="btn" href="https://double-u9.github.io/RADIOHEAD/">Visit the site</a><a class="btn ghost" href="https://github.com/double-u9/RADIOHEAD">Code</a><a class="btn ghost" href="https://github.com/double-u9/RADIOHEAD/releases/latest">Android app</a></p>
+  </article><img class="flat-art" src="art/01.svg" alt="" loading="lazy"></div>
+</section>
 
-  <section id="hello" class="hello" aria-labelledby="helloH">
-    <p class="kicker dark">Last stop</p>
-    <h2 id="helloH">Get off here and say hello.</h2>
-    <p class="cta"><a class="btn dark" href="mailto:mohammedfiras9sep@gmail.com">Email</a><a class="btn dark ghost" href="https://www.linkedin.com/in/925-mohammed-firas">LinkedIn</a></p>
-  </section>
+<section class="stop" id="vi" data-pose="s2" data-stop="1" style="--c:#6fe3b4">
+  <div class="pin"><article class="card">
+    <p class="no"><span>02</span>Stop two</p>
+    <h2>VI <span class="ar" lang="ar" dir="rtl">فاي</span></h2>
+    <p class="one">An Iraqi Arabic AI agent for digital wallets: bills, transfers and voice.</p>
+    <ul class="facts">
+      <li>Understands how people in Iraq actually talk about money.</li>
+      <li>The model never does the arithmetic. The server's SQLite ledger does, in one transaction.</li>
+      <li>Nothing moves until you slide to confirm, and it can switch between local and cloud models.</li>
+    </ul>
+    <p class="links"><a class="btn" href="https://double-u9.github.io/VI/">Visit the site</a><a class="btn ghost" href="https://github.com/double-u9/VI">Code</a></p>
+  </article><img class="flat-art" src="art/02.svg" alt="" loading="lazy"></div>
+</section>
+
+<section class="stop" id="checkmate" data-pose="s3" data-stop="2" style="--c:#f7ecd4">
+  <div class="pin"><article class="card">
+    <p class="no"><span>03</span>Stop three</p>
+    <h2>Checkmate</h2>
+    <p class="one">Reads a chessboard from a camera, then explains the best move.</p>
+    <ul class="facts">
+      <li>YOLOv8 finds the 64 squares, and a perspective warp straightens the board.</li>
+      <li>A ResNet18 names every square: one of 12 pieces, or empty.</li>
+      <li>Stockfish 16 weighs the top three lines while a threat radar marks forks, pins and discovered attacks.</li>
+    </ul>
+    <p class="links"><a class="btn" href="https://double-u9.github.io/Checkmate/">Visit the site</a><a class="btn ghost" href="https://github.com/double-u9/Checkmate">Code</a></p>
+  </article><img class="flat-art" src="art/03.svg" alt="" loading="lazy"></div>
+</section>
+
+<section class="stop" id="legal" data-pose="s4" data-stop="3" style="--c:#e9c46a">
+  <div class="pin"><article class="card">
+    <p class="no"><span>04</span>Stop four</p>
+    <h2>Legal Advisor <span class="ar" lang="ar" dir="rtl">المستشار القانوني</span></h2>
+    <p class="one">Answers questions on Iraqi law and cites the book, article and page.</p>
+    <ul class="facts">
+      <li>Hybrid search: BGE-M3 meaning and BM25 keywords, fused by rank.</li>
+      <li>Arabic normalization and OCR, so scanned law books count too.</li>
+      <li>Runs on your own machine with Ollama and Qdrant, and streams the answer as it is written.</li>
+    </ul>
+    <p class="links"><a class="btn" href="https://double-u9.github.io/SMART_LEGAL_ADVISOR/">Visit the site</a><a class="btn ghost" href="https://github.com/double-u9/SMART_LEGAL_ADVISOR">Code</a></p>
+  </article><img class="flat-art" src="art/04.svg" alt="" loading="lazy"></div>
+</section>
+
+<section class="stop" id="nova" data-pose="s5" data-stop="4" style="--c:#9b8cff">
+  <div class="pin"><article class="card">
+    <p class="no"><span>05</span>Stop five</p>
+    <h2>Nova</h2>
+    <p class="one">Finds products by text, by image, or a blend of both.</p>
+    <ul class="facts">
+      <li>CLIP puts words and pictures in one space, so either can be the question.</li>
+      <li>FAISS finds the nearest products fast, with a slider for how much text or image counts.</li>
+      <li>"More like this" turns any result into the next search.</li>
+    </ul>
+    <p class="links"><a class="btn" href="https://double-u9.github.io/Nova-Vision-Language-Product-Search-Engine/">Visit the site</a><a class="btn ghost" href="https://github.com/double-u9/Nova-Vision-Language-Product-Search-Engine">Code</a></p>
+  </article><img class="flat-art" src="art/05.svg" alt="" loading="lazy"></div>
+</section>
+
+<section class="stop" id="kino" data-pose="s6" data-stop="5" style="--c:#ff9a3c">
+  <div class="pin"><article class="card">
+    <p class="no"><span>06</span>Stop six</p>
+    <h2>KINO</h2>
+    <p class="one">A private vault for movies, series, anime and music, shared with friends.</p>
+    <ul class="facts">
+      <li>Your own shelves for what you watch and listen to.</li>
+      <li>A feed of what friends add and love, with controls for who sees what.</li>
+      <li>React 19 and Vite in front, Express 5 behind.</li>
+    </ul>
+    <p class="links"><a class="btn" href="https://double-u9.github.io/KINO/">Visit the site</a><a class="btn ghost" href="https://github.com/double-u9/KINO">Code</a></p>
+  </article><img class="flat-art" src="art/06.svg" alt="" loading="lazy"></div>
+</section>
+
+<section class="stop" id="pulse" data-pose="s7" data-stop="6" style="--c:#3ddc97">
+  <div class="pin"><article class="card">
+    <p class="no"><span>07</span>Stop seven</p>
+    <h2>PULSE</h2>
+    <p class="one">Trains market models, compares them, and shows their forecast on one dashboard.</p>
+    <ul class="facts">
+      <li>Starts the Python training pipeline from the browser and streams its log live.</li>
+      <li>Tickers, epochs and models are edited on the page, not in a file.</li>
+      <li>ROC curves, SHAP and confusion matrices sit next to the rankings.</li>
+    </ul>
+    <p class="links"><a class="btn" href="https://double-u9.github.io/PULSE/">Visit the site</a><a class="btn ghost" href="https://github.com/double-u9/PULSE">Code</a></p>
+  </article><img class="flat-art" src="art/07.svg" alt="" loading="lazy"></div>
+</section>
+
+<section class="stop" id="texture" data-pose="s8" data-stop="7" style="--c:#ec8ac0">
+  <div class="pin"><article class="card">
+    <p class="no"><span>08</span>Stop eight</p>
+    <h2>Texture Retrieval</h2>
+    <p class="one">Finds look-alike tissue images by texture and color histograms.</p>
+    <ul class="facts">
+      <li>Local binary patterns read the texture, and RGB histograms read the stain.</li>
+      <li>PCA, then chi-squared or Euclidean distance ranks the gallery.</li>
+      <li>Scored with Precision@k and mAP on PathMNIST from MedMNIST v2.</li>
+    </ul>
+    <p class="links"><a class="btn" href="https://double-u9.github.io/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim/">Visit the site</a><a class="btn ghost" href="https://github.com/double-u9/COM404-CV088-Mohammed-Firas-Thamer-Ibrahim">Code</a></p>
+  </article><img class="flat-art" src="art/08.svg" alt="" loading="lazy"></div>
+</section>
+
+<section class="stop soon" id="traffic" data-pose="s9" data-stop="8" style="--c:#f2b33d">
+  <div class="pin"><article class="card">
+    <p class="no"><span>09</span>Coming soon</p>
+    <h2>Smart Traffic Signal</h2>
+    <p class="one">A graduation project still being built. Cameras will count the vehicles in each queue, and the light will set its green time to match.</p>
+    <p class="note">This stop isn't lit yet. It opens when the project is ready.</p>
+  </article><img class="flat-art" src="art/09.svg" alt="" loading="lazy"></div>
+</section>
+</div>
+
+<section class="shop" id="workshop" data-pose="map">
+  <div class="pin"><div class="card wide">
+    <p class="kicker">The workshop</p>
+    <h2>The whole line,<br>and what built it.</h2>
+    <ul class="tags">
+      <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>HTML5</li><li>FastAPI</li><li>Node.js</li><li>Express</li><li>Prisma</li><li>SQLite</li><li>Qdrant</li><li>Docker</li><li>PyTorch</li><li>OpenCV</li><li>Ultralytics YOLO</li><li>scikit-learn</li><li>NumPy</li><li>pandas</li><li>Hugging Face</li><li>Ollama</li><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Framer Motion</li><li>Streamlit</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="hello" id="hello" data-pose="map">
+  <div class="hello-in">
+    <p class="kicker"><span class="dot"></span>Last stop</p>
+    <h2>Get off here<br>and say hello.</h2>
+    <ul class="contact">
+      <li><a href="mailto:mohammedfiras9sep@gmail.com"><span>Email</span><b>mohammedfiras9sep@gmail.com</b></a></li>
+      <li><a href="https://www.linkedin.com/in/925-mohammed-firas"><span>LinkedIn</span><b>925-mohammed-firas</b></a></li>
+      <li><a href="https://github.com/double-u9"><span>GitHub</span><b>double-u9</b></a></li>
+    </ul>
+  </div>
+</section>
 </main>
-<footer><p>Line U9 · double-u9. Every project here has its own site and its code on GitHub. Font: Alexandria, SIL Open Font License.</p></footer>
-<script src="site.js?v=1"></script>
+
+<footer class="foot">
+  <p>Line U9 · double-u9. The scene, the art and the sound are made in your browser from code. Every project has its own site and its code on GitHub.</p>
+  <p class="small">Fonts: Alexandria, IBM Plex Sans Arabic, JetBrains Mono (SIL Open Font License). 3D: three.js (MIT License).</p>
+</footer>
+
+<script src="ui.5e042425.js" defer></script>
+<script type="module" src="world.0d889944.js"></script>
 </body>
 </html>
