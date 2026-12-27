@@ -27,7 +27,7 @@ button{font:inherit;color:inherit}
 
 .bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;mix-blend-mode:difference;color:#fff;pointer-events:none}
 .bar a{pointer-events:auto;text-decoration:none}
-.mark{font:800 20px/1 M,sans-serif;letter-spacing:-.04em}
+.mark{font:800 17px/1 M,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .mark span{opacity:.6}
 .bar nav{display:flex;gap:20px;font:600 13px M,sans-serif;letter-spacing:.04em}
 
