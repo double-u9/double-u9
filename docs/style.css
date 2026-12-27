@@ -1,7 +1,7 @@
 @font-face{font-family:Disp;src:url(fonts/alex-la.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{--navy:#0c1737;--cream:#f7ecd4;--amber:#f2b33d;--teal:#2f9ea6;--rust:#c65a34;--blue:#2650b8;--grey:#8b93a6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--navy);color:var(--cream);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:hidden;background:var(--navy);color:var(--cream);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--amber);color:var(--navy);padding:8px 12px;z-index:9}
 .bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,5vw,64px);background:rgba(12,23,55,.86);backdrop-filter:blur(8px);border-bottom:1px solid rgba(247,236,212,.1)}
@@ -14,7 +14,7 @@ section{padding:clamp(56px,9vw,120px) clamp(18px,5vw,64px)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 6px rgba(242,179,61,.18);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.35}}
 h1,h2{font-family:Disp,system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;margin:.1em 0}
-h1{font-size:clamp(64px,17vw,220px);line-height:.92}
+h1{font-size:clamp(52px,14.5vw,220px);line-height:.95;overflow-wrap:anywhere}
 h2{font-size:clamp(44px,9vw,120px);line-height:1}
 .lead{font-size:clamp(19px,2.4vw,26px);max-width:34ch;opacity:.9}
 .hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 80% at 90% 0%,rgba(47,158,166,.22),transparent 60%)}
