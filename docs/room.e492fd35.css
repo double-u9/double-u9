@@ -84,3 +84,8 @@ a:focus-visible,button:focus-visible,.tag:focus-visible{outline:2px solid #9ff3f
 }
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}.r3d .dock{transition:none}}
 @media (max-height:500px){.r3d .line{display:none}.dock{padding-bottom:12px}.links a{padding:9px 14px}}
+.wait3d:not(.r3d) body{overflow:hidden;height:100svh}
+.wait3d:not(.r3d) .still,.wait3d:not(.r3d) .list,.wait3d:not(.r3d) .dock{display:none}
+.wait3d:not(.r3d) body::after{content:"Opening the room";position:fixed;inset:0;display:grid;place-items:center;font:400 12px/1 Mono,monospace;letter-spacing:.1em;color:var(--dim);animation:breathe 1.4s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.35}to{opacity:.9}}
+.still{width:min(100%,560px)}
