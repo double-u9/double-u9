@@ -1,6 +1,6 @@
 import { THREE, room, cast, motes, sign, font, rr, lerp, ss, loop } from './core.js';
 import { kit, G, put } from './props.js';
-import { reach, hand, sit, stand, alive, rot } from './rig.js';
+import { reach, hand, sit, stand, alive, rot, hold, inHand, mx3 } from './rig.js';
 const D = 12;
 const icon = (x, k, X, Y, c) => { // plain signs of our own: envelope, person card, branch
   x.strokeStyle = c; x.fillStyle = c; x.lineWidth = .010; x.lineJoin = x.lineCap = 'round'; x.beginPath();
@@ -11,7 +11,7 @@ const icon = (x, k, X, Y, c) => { // plain signs of our own: envelope, person ca
 export const home = {
   id: 'home', name: 'Mohammed Firas', short: 'Start',
   light: { sky: '#fff0d2', ground: '#8a6a3c', hemi: 1.6, key: '#ffd79a', kp: 2.2, kd: [2, 5, 4], back: '#8fb4ff', bp: 1, bd: [-3, 4, -5], rim: '#ffd9a0', gloss: .38 },
-  shots: [{ l: [0, 1.7, -.1, 0, 2.05, -6, 55], p: [0, 1.62, .1, 0, 1.95, -6, 70] }],
+  shots: [{ l: [0, 1.7, -.1, 0, 2.05, -6, 55], p: [0, 1.62, .1, 0, 1.95, -6, 70] }, { l: [-0.05, 1.42, -2.35, -0.92, 1.22, -5.1, 48], p: [-0.1, 1.45, -1.55, -0.52, 1.12, -5.1, 66] }],
   async build({ g, floorMat }) {
     const [r, C] = await Promise.all([room('home', floorMat), cast('c_home')]); g.add(r.g);
     const a = C.dev(), b = C.rider(); g.add(a.g, b.g); put(a.g, -.95, 0, -4.86, 0, .16); put(b.g, .28, 0, -5.35, 0, .10);
@@ -27,8 +27,8 @@ export const home = {
     const m = motes(60, [[-4, .2, -7], [4, 5, -1]], '#ffd596', .035, [.02, .05, 0], .5); g.add(m); let la = -1, lc = -1;
     return { tick(t, dt) {
       const q = loop(t + 1, D), wv = ss(1.2, 1.9, q) * (1 - ss(4.6, 5.4, q)), look = ss(6.0, 6.6, q) * (1 - ss(8.6, 9.4, q));
-      { const c = a; alive(c, t); sit(c, .47, .10, .36); rot(c.b.spine, .10, 0, 0); put(lap, 0, 0, 0); lap.position.set(0, .625, .31).applyAxisAngle(new THREE.Vector3(0, 1, 0), .16).add(a.g.position); lap.rotation.y = .16; const y = i => .012 * Math.abs(Math.sin(t * 8 + i)) * (1 - look); reach(c, 'R', -.07, .69 + y(0), .27, -1, -.7, 0); hand(c, 'R', -1.4, 0, .5); if (look > .01) { const wa = Math.sin(t * 9) * .06 * look; reach(c, 'L', lerp(.07, .34, look) + wa, lerp(.69, 1.36, look), lerp(.27, .16, look), 1, -.7, 0); hand(c, 'L', lerp(-1.4, -.2, look), 0, lerp(-.5, 2.8, look)); } else { reach(c, 'L', .07, .69 + y(1.6), .27, 1, -.7, 0); hand(c, 'L', -1.4, 0, -.5); } rot(c.b.head, lerp(.30, -.08, look), .04 * Math.sin(t * .7) + .1 * look, .04 * Math.sin(t * .5)); c.b.mouth.scale.set(1 + .3 * look, 1 + 1.2 * look, 1); c.b.brow.position.y = c.rest.brow.y + .008 * look; }
-      { const c = b, wa = Math.sin(t * 8.5) * .10 * wv; stand(c, .09, .05, -.04, .012 + .006 * Math.sin(t * 1.6)); alive(c, t); rot(c.b.spine, 0, .04, .03 * Math.sin(t * .8)); reach(c, 'L', .40, .93, .02, 1, -.4, -.2); hand(c, 'L', -.4, 0, -.2); reach(c, 'R', lerp(-.22, -.34, wv) - wa, lerp(.82, 1.62, wv), lerp(.05, .14, wv), -1, -.5, -.1); hand(c, 'R', 0, 0, lerp(0, -2.9, wv) + wa * 2); rot(c.b.head, -.04, .25 * look * -1 + .05 * Math.sin(t * .6), .06 * wv); c.b.mouth.scale.set(1 + .3 * wv, 1 + 1.4 * wv, 1); c.b.brow.position.y = c.rest.brow.y + .010 * wv; }
+      { const c = a; alive(c, t); sit(c, .47, .10, .36); rot(c.b.spine, .10, 0, 0); put(lap, 0, 0, 0); lap.position.set(0, .625, .31).applyAxisAngle(new THREE.Vector3(0, 1, 0), .16).add(a.g.position); lap.rotation.y = .16; const y = i => .012 * Math.abs(Math.sin(t * 8 + i)) * (1 - look); hold(c, 'R', [-.072, .712 + y(0), .305], [.12, -.10, 1], [0, -1, -.1], [-1, -.7, 0]); if (look > .01) { const wa = Math.sin(t * 9) * .06 * look; hold(c, 'L', mx3([.072, .712, .305], [.36 + wa, 1.45, .18], look), mx3([-.12, -.10, 1], [wa * 3, 1, .1], look), mx3([0, -1, -.1], [-.1, 0, 1], look), [1, -.7, 0]); } else { hold(c, 'L', [.072, .712 + y(1.6), .305], [-.12, -.10, 1], [0, -1, -.1], [1, -.7, 0]); } rot(c.b.head, lerp(.30, -.08, look), .04 * Math.sin(t * .7) + .1 * look, .04 * Math.sin(t * .5)); c.b.mouth.scale.set(1 + .3 * look, 1 + 1.2 * look, 1); c.b.brow.position.y = c.rest.brow.y + .008 * look; }
+      { const c = b, wa = Math.sin(t * 8.5) * .10 * wv; stand(c, .09, .05, -.04, .012 + .006 * Math.sin(t * 1.6)); alive(c, t); rot(c.b.spine, 0, .04, .03 * Math.sin(t * .8)); hold(c, 'L', [.405, .925, .045], [.05, -.35, .95], [0, -1, -.35], [.45, -1, -.9], .008); hold(c, 'R', mx3([-.235, .715, .045], [-.37 - wa, 1.70, .16], wv), mx3([-.05, -1, .12], [-.08 - wa * 3, 1, .05], wv), mx3([1, 0, -.1], [.1, 0, 1], wv), [-1, -.5, -.1]); rot(c.b.head, -.04, .25 * look * -1 + .05 * Math.sin(t * .6), .06 * wv); c.b.mouth.scale.set(1 + .3 * wv, 1 + 1.4 * wv, 1); c.b.brow.position.y = c.rest.brow.y + .010 * wv; }
       const n = Math.floor(t / 1.6) % 3; if (n !== la) { la = n; scr.redraw(n); } const k = Math.floor(t * 2); if (k !== lc) { lc = k; code.redraw(k); }
       m.tick(t);
     } };

@@ -11,7 +11,7 @@ vec3 tissue(vec2 u,float cls,float seed){float sc=cls<.5?7.:cls<1.5?4.2:11.;vec2
 export const tex = {
   id: 'texture', name: 'Texture Retrieval', short: 'Texture',
   light: { sky: '#fff0fa', ground: '#b56aa8', hemi: 1.45, key: '#fff6f0', kp: 2.4, kd: [2, 5, 4], back: '#e79aff', bp: 2.6, bd: [-1, 3, -6], rim: '#ffd6f2', gloss: .8 },
-  shots: [{ l: [0, 1.75, -.45, 0, 1.95, -5.4, 54], p: [-.02, 1.75, .3, .02, 1.90, -5.2, 67] }],
+  shots: [{ l: [0, 1.75, -.45, 0, 1.95, -5.4, 54], p: [-.02, 1.75, .3, .02, 1.90, -5.2, 67] }, { l: [-0.15, 1.52, -2.15, -1.12, 1.32, -4.4, 48], p: [-0.45, 1.5, -2.2, -0.68, 1.18, -4.35, 56] }],
   async build({ g, floorMat }) {
     const [r, C] = await Promise.all([room('tex', floorMat), cast('c_tex')]); g.add(r.g);
     const m = C.dana(); g.add(m.g); put(m.g, -.62, 0, -4.35, 0, .12);
@@ -32,7 +32,7 @@ export const tex = {
       for (let i = 0; i < N; i++) { const del = (i % 9) * .05, u = ease(clamp((q - 4.1 - del) / 1.5)) * (1 - ease(clamp((q - 12.4 - del) / 1.1))), a = cell(shuf[i]), b = cell(rank[i]), arc = Math.sin(u * Math.PI); d.position.set(lerp(a[0], b[0], u), lerp(a[1], b[1], u) - .1 * arc * 0, -7.38 + arc * (.5 + (i % 5) * .22)); d.rotation.set(0, arc * .5 * (i % 2 ? 1 : -1), arc * .25 * (i % 3 - 1)); const on = Math.abs(scan - shuf[i]) < 1.6 && q < 4.1 ? 1 : 0, top = rank[i] < 5 ? res : 0; d.scale.setScalar(1 + .06 * on + .05 * top); d.updateMatrix(); T.setMatrixAt(i, d.matrix); ah.array[i] = on ? 1 : rank[i] < 5 ? (top > .5 ? 1 : 0) : -.75 * res * clamp((rank[i] - 4) / 9 + .35); } T.instanceMatrix.needsUpdate = true; ah.needsUpdate = true;
       { const c = m, up = ss(.3, .9, q) * (1 - ss(3.8, 4.4, q)), look = ss(4.2, 4.9, q) * (1 - ss(11.4, 12.2, q)), joy = ss(6.4, 6.9, q) * (1 - ss(9, 9.6, q)); stand(c, .09, .02, -.02, .012 + .006 * Math.sin(t * 1.6)); alive(c, t); rot(c.b.spine, 0, -.35 * look, 0); rot(c.b.head, .06 * up - .16 * look, -.18 * up - .85 * look + .55 * joy, .05 * Math.sin(t * .8)); reach(c, 'R', lerp(-.30, -.36, up), lerp(1.02, 1.42, up), lerp(.24, .26, up), -1, -.7, 0); hand(c, 'R', lerp(-.7, -.25, up), 0, .1); put(slide, .0, -.20, .05, .18, .1, 0); slide.rotation.x = .1; slide.rotation.z = Math.PI; reach(c, 'L', lerp(.24, .52, look), lerp(.82, 1.52, look), lerp(.12, .02, look), 1, -.5, -.2); hand(c, 'L', lerp(0, -.3, look), 0, lerp(.1, 2.3, look)); c.b.mouth.scale.set(1 + .25 * joy, 1 + 1.3 * joy, 1); c.b.brow.position.y = c.rest.brow.y + .010 * joy; }
       r.nodes.tur.rotation.y = (Math.floor(t / 3.5) + ease(clamp((loop(t, 3.5) - 2.6) / .9))) * Math.PI / 2; gl.material.opacity = .55 + .12 * Math.sin(t * 2);
-      const v = ss(1.5, 1.9, q) * (1 - ss(11.6, 12, q)), k = q > 5.8 ? 1 : 0; lab.visible = v > .01; lab.position.set(W ? -.62 : -.30, 2.02 + .012 * Math.sin(t * 1.5), -4.2); lab.scale.setScalar(Math.max(.001, v * (W ? .92 : .84))); if (k !== lk) { lk = k; lab.redraw(k); }
+      const v = ss(1.5, 1.9, q) * (1 - ss(11.6, 12, q)), k = q > 5.8 ? 1 : 0; lab.visible = v > .01 && !(s.shot && !W); lab.position.set(W ? -.62 : -.30, 2.02 + .012 * Math.sin(t * 1.5), -4.2); lab.scale.setScalar(Math.max(.001, v * (W ? .92 : .84))); if (k !== lk) { lk = k; lab.redraw(k); }
       dust.tick(t);
     } };
   }

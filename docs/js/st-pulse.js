@@ -1,13 +1,13 @@
 import { THREE, room, cast, motes, glow, beam, sign, font, rr, lerp, ss, loop, clamp } from './core.js';
 import { card, headset, put } from './props.js';
-import { reach, hand, sit, alive, rot } from './rig.js';
+import { reach, hand, sit, alive, rot, hold, inHand, mx3 } from './rig.js';
 const D = 14, CO = ['#ff5a7a', '#ffb23e', '#5dffb0', '#43c7ff', '#a884ff'];
 const VS = 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const FN = 'uniform float t,m,A;uniform vec3 C[5];varying vec2 u;float n(float x){return sin(x*3.1)*.5+sin(x*7.3+1.)*.25+sin(x*13.7+2.)*.14;}float ln(float d,float w){return smoothstep(w,w*.25,abs(d));}';
 export const pulse = {
   id: 'pulse', name: 'PULSE', short: 'PULSE',
   light: { sky: '#a9c0ff', ground: '#1a2a6a', hemi: 1.35, key: '#ffe9d2', kp: 2.5, kd: [-2.5, 5, 4], back: '#5a9dff', bp: 4, bd: [1, 3, -6], rim: '#7fd0ff', gloss: .9 },
-  shots: [{ l: [0, 1.75, -.45, 0, 1.78, -5.2, 54], p: [0, 1.75, .3, -.10, 1.55, -5.0, 66] }],
+  shots: [{ l: [0, 1.75, -.45, 0, 1.78, -5.2, 54], p: [0, 1.75, .3, -.10, 1.55, -5.0, 66] }, { l: [0.1, 1.62, -2.6, -1.95, 1.18, -4.8, 46], p: [-0.35, 1.6, -2.45, -1.45, 1.12, -4.75, 56] }],
   async build({ g, floorMat }) {
     const [r, C] = await Promise.all([room('pulse', floorMat), cast('c_pulse')]); g.add(r.g);
     const m = C.noor(), a = 38 * Math.PI / 180, T = (x, z) => [-1.26 + x * Math.cos(a) + z * Math.sin(a), -4.42 - x * Math.sin(a) + z * Math.cos(a)], c0 = T(0, -.62); g.add(m.g); put(m.g, c0[0], 0, c0[1], 0, a); m.b.head.add(put(headset('#1b2a5c'), 0, .095, -.01, 0, 0, 0, .98));
@@ -33,8 +33,8 @@ export const pulse = {
       const q = loop(t + 1, D), mg = ss(4.2, 6.2, q) * (1 - ss(12.6, 13.8, q)), W = s.asp >= 1, joy = ss(6, 6.5, q) * (1 - ss(9, 9.8, q)), look = ss(3.2, 4, q) * (1 - ss(5.6, 6.1, q));
       for (const o of [scr, hol]) { o.material.uniforms.t.value = t; o.material.uniforms.m.value = mg; } hol.position.y = .98 + .02 * Math.sin(t * 1.3); bm.material.uniforms.o.value = .32 + .1 * Math.sin(t * 3);
       for (let i = 0; i < 5; i++) { const w = Math.sin(t * (3.0 + i * .22) + i * 1.3); r.nodes['p' + i].position.y = .86 + .13 * w; sp[i].position.y = .86 + .13 * w; sp[i].material.opacity = .42 + .16 * w; dots[i].forEach((d, k) => { const u = loop(t * .42 + k / 3 + i * .13, 1); dots[i].path.getPoint(u, V); d.position.copy(V); d.material.opacity = Math.sin(u * Math.PI); }); }
-      { const c = m; alive(c, t); sit(c, .47, .12, .36); rot(c.b.spine, .10 - .16 * joy, -.12 * look, 0); rot(c.b.head, .16 - .2 * joy - .12 * look, lerp(.05, -.55, look) - .1 * joy, .05 * Math.sin(t * .8)); const ty = 1 - joy; for (const [S, k] of [['L', 1], ['R', -1]]) { const n = Math.sin(t * 13 + (k > 0 ? 0 : 1.7)) * .018 * ty; reach(c, S, lerp(k * .13, k * .30, joy), lerp(.83 + n, 1.55 + .04 * Math.sin(t * 9), joy), lerp(.40, .14, joy), k, -.7, 0); hand(c, S, lerp(-1.4, -.3, joy), 0, lerp(0, k * 2.7, joy)); } c.b.mouth.scale.set(1 + .3 * joy, 1 + 2 * joy, 1); c.b.brow.position.y = c.rest.brow.y + .012 * joy; }
-      const v = ss(1.2, 1.7, q) * (1 - ss(12, 12.5, q)), k = mg > .8 ? 1 : 0; lab.visible = v > .01; lab.position.set(0, 1.50 + .012 * Math.sin(t * 1.5), -4.1); lab.scale.setScalar(Math.max(.001, v * (W ? .86 : .80))); if (k !== lk) { lk = k; lab.redraw(k); }
+      { const c = m; alive(c, t); sit(c, .47, .12, .36); rot(c.b.spine, .10 - .16 * joy, -.12 * look, 0); rot(c.b.head, .16 - .2 * joy - .12 * look, lerp(.05, -.55, look) - .1 * joy, .05 * Math.sin(t * .8)); const ty = 1 - joy; for (const [S, k] of [['L', 1], ['R', -1]]) { const n = Math.sin(t * 13 + (k > 0 ? 0 : 1.7)) * .018 * ty; hold(c, S, mx3([k * .13, .815 + n, .49], [k * .33, 1.63 + .04 * Math.sin(t * 9), .16], joy), mx3([-k * .10, -.12, 1], [k * .10, 1, .05], joy), mx3([0, -1, -.1], [-k * .1, 0, 1], joy), [k, -.7, 0]); } c.b.mouth.scale.set(1 + .3 * joy, 1 + 2 * joy, 1); c.b.brow.position.y = c.rest.brow.y + .012 * joy; }
+      const v = ss(1.2, 1.7, q) * (1 - ss(12, 12.5, q)), k = mg > .8 ? 1 : 0; lab.visible = v > .01 && !s.shot; lab.position.set(0, 1.50 + .012 * Math.sin(t * 1.5), -4.1); lab.scale.setScalar(Math.max(.001, v * (W ? .86 : .80))); if (k !== lk) { lk = k; lab.redraw(k); }
       dust.tick(t);
     } };
   }
