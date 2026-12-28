@@ -80,7 +80,7 @@ export async function start(ui) {
   const ads = sign(3.6, .19 * 2, 420, (x, w, h) => AD.forEach(([a, b, c, f, k], i) => { const X = (i % 3) * 1.2, Y = i < 3 ? 0 : .19; x.fillStyle = c; x.fillRect(X, Y, 1.2, .19); x.save(); x.beginPath(); x.rect(X, Y, 1.2, .19); x.clip(); x.fillStyle = k; if (i % 2) { x.beginPath(); x.arc(X + 1.02, Y + .12, .15, 0, 7); x.fill(); x.fillStyle = c; x.beginPath(); x.arc(X + 1.02, Y + .12, .075, 0, 7); x.fill(); } else for (let n = 0; n < 5; n++) { x.beginPath(); x.moveTo(X + .84 + n * .085, Y + .19); x.lineTo(X + .92 + n * .085, Y); x.lineTo(X + .955 + n * .085, Y); x.lineTo(X + .875 + n * .085, Y + .19); x.fill(); } x.restore(); x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = f; x.font = font(800, .084); x.fillText(a, X + .045, Y + .072); x.font = font(600, .043); x.fillText(b, X + .047, Y + .143); }));
   { const G0 = [], pos = [[-1.98, 0], [-3.35, 1], [-4.72, 2], [1.98, 3], [3.35, 4], [4.72, 5]], P = [], U = [], I = []; for (const [X, i] of pos) { const o = P.length / 3, u = (i % 3) / 3, v0 = i < 3 ? .5 : 0; for (const [a, b] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { P.push(X + (a - .5) * 1.24, 2.085 + b * .17, .128); U.push(u + a / 3, v0 + b * .5); } I.push(o, o + 1, o + 2, o, o + 2, o + 3); }
     const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); q.setIndex(I); ads.geometry = q; car.g.add(ads); }
-  let crew = null; riders(scene).then(r => { crew = r; }).catch(e => console.warn(e));
+  const M_ACT = {}; let crew = null; riders(scene).then(r => { crew = r; }).catch(e => console.warn(e));
 
   /* line map over the doors, redrawn as the train moves */
   const names = STATIONS.map(s => s.short || s.name);
@@ -174,7 +174,7 @@ export async function start(ui) {
     N.fl.position.x = -far * .74; N.fr.position.x = far * .74; N.nl.position.x = -near * .74; N.nr.position.x = near * .74;
     const outside = A < 0 && (!leg || leg.t < .3) || (leg && leg.ride && B < 0 && leg.t > .7); N.ext.visible = outside; led.visible = paint.visible = outside; N.nl.visible = N.nr.visible = camP.z > 2.7 || near > 0 || outside;
     const sa = A >= 0 && live.get(A), sb = B != null && B >= 0 && live.get(B);
-    for (const [i, e] of live) { if (!e.ready) continue; const x = i === A ? xa : i === B ? xb : 999; e.x = x; const on = Math.abs(x) < HIDE; e.g.visible = on; e.g.position.x = x; if (on) { const at = !leg && i === A; e.tick(time, dt, { on: at || (leg && !leg.ride), shot: stops[leg ? leg.to : cur].k || 0, cam, asp, since: at ? (e.s = (e.s || 0) + dt) : (e.s = leg && leg.ride ? 0 : e.s || 0) }); } }
+    for (const [i, e] of live) { if (!e.ready) continue; if (!e.cut) { e.cut = true; if (i === 1) { R.localClippingEnabled = true; e.g.getObjectByName('static')?.traverse(n => { if (n.isMesh) for (const q of [].concat(n.material)) { q.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, -1), .0)]; q.needsUpdate = true; } }); } } const x = i === A ? xa : i === B ? xb : 999; e.x = x; const on = Math.abs(x) < HIDE; e.g.visible = on; e.g.position.x = x; if (on) { const at = !leg && i === A; e.tick(time, dt, { on: at || (leg && !leg.ride), shot: stops[leg ? leg.to : cur].k || 0, cam, asp, since: at ? (e.s = (e.s || 0) + dt) : (e.s = leg && leg.ride ? 0 : e.s || 0) }); } }
     const lit = leg && leg.ride && leg.t > .30 && leg.t < .72 ? 'car' : leg && leg.ride && leg.t > .5 ? B : A; if (lit !== shown && lit != null) light(lit, dt > .002 && !reduce); if (LT) blend(dt > .002 ? Math.min(1, dt * 7) : 1);
     TU.a.value = A >= 0 ? xa : 999; TU.b.value = B != null && B >= 0 ? xb : 999; if (A < 0 && !leg) TU.a.value = 999;
     TU.c.value.set(STATIONS[Math.max(0, B != null && leg && leg.t > .5 ? B : A)].light.key);
@@ -185,7 +185,7 @@ export async function start(ui) {
     const lift = (1 - pf) * .085 * (leg && leg.ride ? 0 : 1); const slide = A < 0 && !leg || leg && leg.ride ? 0 : pf * .065; if (dt < .002) { lifted = lift; slid = slide; } lifted += (lift - lifted) * Math.min(1, dt * 4); slid += (slide - slid) * Math.min(1, dt * 3);
     cam.position.copy(camP); cam.lookAt(camT); cam.setViewOffset(W, H, -W * slid, H * lifted, W, H);
     cam.updateMatrixWorld(); const acc = leg && leg.ride ? (speed - (pose.v || 0)) / Math.max(dt, .001) * .6 * leg.dir : 0; pose.v = speed;
-    if (crew) { crew.g.visible = car.g.visible && vis > .02; if (crew.g.visible) { const lt = leg && leg.ride ? leg.t : 0; crew.tick(time, dt, cam, { acc: reduce ? 0 : clamp(acc, -1, 1), v: speed, near: leg && leg.ride ? ss(.66, .80, lt) : 1 }); } }
+    if (crew) { crew.g.visible = car.g.visible && vis > .02; if (crew.g.visible) { const lt = leg && leg.ride ? leg.t : 0; crew.tick(time, dt, cam, { acc: reduce ? 0 : clamp(acc, -1, 1), v: speed, near: leg && leg.ride ? ss(.66, .80, lt) : 1, to: stops[leg ? leg.to : cur].st, act: M_ACT.v, side: pf < .5 && leg && Math.min(leg.from, leg.to) % 2 === 0 ? -1 : 1 }); } }
     ui.fade(vis); return speed;
   }
   let lifted = 0, slid = 0;
@@ -233,7 +233,7 @@ export async function start(ui) {
   size(); light(0); await load(0); ui.progress(1);
   const first = stops.findIndex(s => s.st >= 0 && '#' + STATIONS[s.st].id === location.hash); if (first > 0) { await load(stops[first].st); cur = want = first; }
   R.compile(scene, cam); step(.016); leg = { from: cur, to: cur, ride: false }; arrive(cur); ui.ready();
-  const api = { go, next: d => go(want + d), stopOf: id => stops.findIndex(s => s.st >= 0 && STATIONS[s.st].id === id), get cur() { return cur; }, get want() { return want; }, get leg() { return leg; }, stops, live, load, step, R, scene, cam, set(i, t = 0) { time = t; cur = want = i; leg = null; ui.arrive(i, stops[i].st, STATIONS, stops); }, at(l, t) { leg = { dir: Math.sign(l[1] - l[0]), r: 0, sign: 1, dur: 4, ...{ from: l[0], to: l[1], t } }; leg.ride = ride(leg); leg.r = 0; cur = l[0]; want = l[1]; }, freeze(v) { frozen = v; }, info: () => ({ calls: R.info.render.calls, tris: R.info.render.triangles, tier, pr }) };
+  const api = { act: M_ACT, go, next: d => go(want + d), stopOf: id => stops.findIndex(s => s.st >= 0 && STATIONS[s.st].id === id), get cur() { return cur; }, get want() { return want; }, get leg() { return leg; }, stops, live, load, step, R, scene, cam, set(i, t = 0) { time = t; cur = want = i; leg = null; ui.arrive(i, stops[i].st, STATIONS, stops); }, at(l, t) { leg = { dir: Math.sign(l[1] - l[0]), r: 0, sign: 1, dur: 4, ...{ from: l[0], to: l[1], t } }; leg.ride = ride(leg); leg.r = 0; cur = l[0]; want = l[1]; }, freeze(v) { frozen = v; }, info: () => ({ calls: R.info.render.calls, tris: R.info.render.triangles, tier, pr }) };
   let frozen = !!window.__frozen; window.__m = api; if (!frozen) requestAnimationFrame(frame); return api;
 }
 const CARL = { sky: '#fff6e4', ground: '#8f8a72', hemi: 1.7, key: '#fff0d4', kp: 1.7, kd: [1, 5, 3.5], back: '#9fc0ff', bp: 1.1, bd: [-1, 2.5, -4], rim: '#fff0d8', gloss: .45 };
