@@ -124,6 +124,13 @@ async function start() {
     const r = rng(11); let x = 0; while (x < w) { const bw = 14 + r() * 26, bh = 20 + r() * 50; g.fillRect(x, h - bh, bw, bh); x += bw; }
     g.fillRect(w * .3, h - 92, 6, 92); g.beginPath(); g.arc(w * .3 + 3, h - 94, 8, Math.PI, 0); g.fill();
   });
+  const daySky = canvasTex(256, 256, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5fa8ee'); gr.addColorStop(.7, '#bfe3ff'); gr.addColorStop(1, '#eef7ff');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.9)';
+    for (const [x, y, r] of [[60, 70, 18], [82, 62, 22], [104, 72, 16], [180, 110, 14], [198, 104, 18]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    g.fillStyle = '#8a7a8e'; const r = rng(11); let x = 0; while (x < w) { const bw = 14 + r() * 26, bh = 20 + r() * 50; g.fillRect(x, h - bh, bw, bh); x += bw; }
+    g.fillRect(w * .3, h - 92, 6, 92); g.beginPath(); g.arc(w * .3 + 3, h - 94, 8, Math.PI, 0); g.fill();
+  });
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(wx1 - wx0, wy1 - wy0), new THREE.MeshBasicMaterial({ map: skyTex, toneMapped: false }));
   sky.position.set((wx0 + wx1) / 2, (wy0 + wy1) / 2, -3.2); scene.add(sky);
   const frameM = M('#f1e6da', .6);
@@ -144,7 +151,8 @@ async function start() {
   cyl(.04, .045, .2, M('#4f8a4a', .7), wx0 + .25, wy0 + .22, -2.86);
 
   /* ---------- lights ---------- */
-  scene.add(new THREE.HemisphereLight(0xffd8c4, 0x2a1a2a, .75));
+  const hemi = new THREE.HemisphereLight(0xffd8c4, 0x2a1a2a, .75); scene.add(hemi);
+  let fairMat = null;
   const sun = new THREE.DirectionalLight(0xffa877, 1.6);
   sun.position.set(3.5, 5.5, -9); sun.target.position.set(0, 0, 0); scene.add(sun, sun.target);
   const lamp = new THREE.SpotLight(0xffc98a, 55, 0, .95, .75, 1.6);
@@ -159,12 +167,12 @@ async function start() {
   // pendant lamp
   box(.012, 1.1, .012, M('#1d1418'), .2, H - .1 - .55 + .45, .45, scene, false);
   const shade = new THREE.Mesh(new THREE.ConeGeometry(.28, .26, 32, 1, true), M('#ffcf8a', .5, 0, { side: THREE.DoubleSide, emissive: '#ff9a40', emissiveIntensity: .25 }));
-  shade.position.set(.2, 4.03, .45); scene.add(shade);
+  shade.position.set(.2, 4.03, .45); scene.add(shade); shade.userData.pid = 'lamp';
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff1d0', toneMapped: false }));
-  bulb.position.set(.2, 3.93, .45); scene.add(bulb);
+  bulb.position.set(.2, 3.93, .45); scene.add(bulb); bulb.userData.pid = 'lamp';
   {
     const n = 46, geo = new THREE.SphereGeometry(.035, 8, 6), cols = ['#ffd28a', '#ff9ad6', '#9ff3ff', '#ffe9b8'];
-    const fair = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ toneMapped: false }), n); const mtx = new THREE.Matrix4(); const col = new THREE.Color();
+    fairMat = new THREE.MeshBasicMaterial({ toneMapped: false }); const fair = new THREE.InstancedMesh(geo, fairMat, n); const mtx = new THREE.Matrix4(); const col = new THREE.Color();
     const y0 = H - .35;
     for (let i = 0; i < n; i++) {
       const u = i / (n - 1); let x, z;
@@ -194,8 +202,8 @@ async function start() {
     };
     draw('Mohammed', 70, 210, '#ff7ad9'); draw('Firas', 300, 410, '#7ff4ff');
   });
-  const neon = new THREE.Mesh(new THREE.PlaneGeometry(phone() ? 5.9 : 4.6, phone() ? 2.95 : 2.3), new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending }));
-  neon.rotation.y = Math.PI / 2; neon.position.set(-2.97, H - (phone() ? 2.05 : 1.2), .05); scene.add(neon);
+  const neon = new THREE.Mesh(new THREE.PlaneGeometry(phone() ? 5.0 : 4.6, phone() ? 2.5 : 2.3), new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending }));
+  neon.rotation.y = Math.PI / 2; neon.position.set(-2.97, H - (phone() ? 2.05 : 1.2), phone() ? -.45 : .05); scene.add(neon);
   const neonPink = new THREE.PointLight(0xff6ad0, 5, 4.5, 1.6); neonPink.position.set(-2.3, neon.position.y + .5, -.5); scene.add(neonPink);
   const neonCyan = new THREE.PointLight(0x6ff0ff, 3.5, 4, 1.6); neonCyan.position.set(-2.3, neon.position.y - .5, .9); scene.add(neonCyan);
 
@@ -612,7 +620,7 @@ async function start() {
     for (let x = 0; x <= w; x += 20) g.lineTo(x, h * .78 - Math.sin(x * .03 + 1) * 14 - Math.sin(x * .011) * 18);
     g.lineTo(w, h); g.fill();
     // a little paper boat drifting across
-    const q = w / 320, bx = ((u * 22 * q) % (w + 120 * q)) - 60 * q + w * .18, by = h * .9;
+    const q = w / 320, bx = w * .5 + Math.sin(u * .3) * w * .28, by = h * .9;
     g.fillStyle = '#fff4e6'; g.beginPath(); g.moveTo(bx - 34 * q, by - 10 * q); g.lineTo(bx + 34 * q, by - 10 * q); g.lineTo(bx + 24 * q, by + 4 * q); g.lineTo(bx - 24 * q, by + 4 * q); g.fill();
     g.beginPath(); g.moveTo(bx, by - 12 * q); g.lineTo(bx, by - 52 * q); g.lineTo(bx + 26 * q, by - 12 * q); g.fill();
     g.beginPath(); g.moveTo(bx - 3 * q, by - 14 * q); g.lineTo(bx - 3 * q, by - 42 * q); g.lineTo(bx - 22 * q, by - 14 * q); g.fill();
@@ -653,7 +661,7 @@ async function start() {
       const d = (lo + hi) / 2; place(home.target, d, 0, 0); camera.updateMatrixWorld(); camera.updateProjectionMatrix();
       let mx = 0, my = 0, minY = 1, maxY = -1;
       corners.forEach(c => { const p = c.clone().project(camera); mx = Math.max(mx, Math.abs(p.x)); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); });
-      const ok = mx < (phone() ? 1.22 : .9) && (maxY - minY) < (2 - topPad - botPad) * .97;
+      const ok = mx < (phone() ? 1.38 : .9) && (maxY - minY) < (2 - topPad - botPad) * .97;
       if (ok) hi = d; else lo = d;
     }
     home.d = hi * 1.05;
@@ -691,7 +699,7 @@ async function start() {
   if (!reduce) addEventListener('deviceorientation', onTilt);
   // drag to look around on touch
   let drag = null;
-  stage.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, tx: tilt.tx, ty: tilt.ty, moved: 0 }; if (introRunning) introT = 9; });
+  stage.addEventListener('pointerdown', e => { lastActive = clock ? clock.elapsedTime : 0; drag = { x: e.clientX, y: e.clientY, tx: tilt.tx, ty: tilt.ty, moved: 0 }; if (introRunning) introT = 9; });
   addEventListener('pointermove', e => {
     if (!drag) return;
     const dx = (e.clientX - drag.x) / innerWidth, dy = (e.clientY - drag.y) / innerHeight;
@@ -704,7 +712,8 @@ async function start() {
     const r = renderer.domElement.getBoundingClientRect();
     if (e.clientY > r.bottom || e.clientY < r.top) return;
     const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
-    const hit = ray.intersectObjects(pickables, false)[0];
+    const hit = ray.intersectObjects(pickables.concat([shade, bulb]), false)[0];
+    if (hit && hit.object.userData.pid === 'lamp') { day = !day; lastActive = clock.elapsedTime; return; }
     if (hit) open(hit.object.userData.pid); else if (focusId) close();
   });
   addEventListener('keydown', e => {
@@ -739,7 +748,7 @@ async function start() {
   }
   closeBtn.addEventListener('click', () => close());
   addEventListener('popstate', () => { if (focusId) close(true); });
-  window.__room = { open, close };
+  window.__room = { day: () => { day = !day; lastActive = clock.elapsedTime; }, open, close };
 
   /* ---------- loop ---------- */
   const clock = new THREE.Clock();
@@ -750,10 +759,12 @@ async function start() {
   addEventListener('resize', () => { fit(); });
   fit();
   if (reduce) { cur.d = home.d; }
-  let frame = 0, perf = 0;
+  let frame = 0, perf = 0, skip = 0, lastActive = 0, day = false, dayK = 0, enStart = 0;
   function loop() {
     if (!visible) return;
     raf = requestAnimationFrame(loop);
+    const still = !focusId && !introRunning && clock.elapsedTime - lastActive > 6 && Math.abs(dayK - (day ? 1 : 0)) < .01;
+    if (still && skip++ % 3) return;
     const rdt = Math.min(clock.getDelta(), .25), dt = Math.min(rdt, .05), t = clock.elapsedTime;
     // intro: the camera settles into the room
     if (introRunning) {
@@ -761,6 +772,7 @@ async function start() {
       cur.d = home.d * (1.55 - .55 * k); cur.yaw = -.5 * (1 - k); cur.pitch = .12 * (1 - k);
       if (introT >= 1) { introRunning = false; root.classList.remove('intro'); }
     }
+    if (Math.abs(tilt.tx - tilt.x) > .02 || Math.abs(tilt.ty - tilt.y) > .02) lastActive = t;
     tilt.x += (tilt.tx - tilt.x) * Math.min(1, dt * 4); tilt.y += (tilt.ty - tilt.y) * Math.min(1, dt * 4);
     const idle = reduce ? 0 : Math.sin(t * .25) * .03;
     let goal;
@@ -800,7 +812,24 @@ async function start() {
     const L = objects.legal.book; L.userData.x0 ??= L.position.x; L.position.x += ((live('legal') ? L.userData.x0 + .2 : L.userData.x0) - L.position.x) * Math.min(1, dt * 4);
     const tl = objects.traffic.lamps; const ph = Math.floor(t / (live('traffic') ? 1 : 2.5)) % 3;
     tl.forEach((m, i) => m.material.emissiveIntensity = (i === 2 - ph ? 2.4 : .05));
-    neon.material.opacity = .92 + Math.sin(t * 9) * .02 + (Math.random() < .004 ? -.4 : 0);
+    if (!enStart) enStart = performance.now();
+    // entrance: neon flickers on, then the lamp, then the string lights and window
+    const en = (reduce || introT >= 9) ? 1 : Math.min(1, (performance.now() - enStart) / 2100);
+    const cl = x => Math.max(0, Math.min(1, x));
+    const neonK = en >= .42 ? 1 : ((Math.sin(en * 90) > .2 && en > .08) ? .9 : .06);
+    const lampK = cl((en - .42) / .22), restK = cl((en - .58) / .4);
+    dayK += ((day ? 1 : 0) - dayK) * (reduce ? 1 : Math.min(1, rdt * 2.5));
+    if (sky.material.map !== (dayK > .5 ? daySky : skyTex)) { sky.material.map = dayK > .5 ? daySky : skyTex; sky.material.needsUpdate = true; }
+    hemi.intensity = .08 + .75 * restK * (1 + dayK * 1.3);
+    sun.intensity = 1.6 * restK * (1 + dayK * 1.4); sun.color.setRGB(1, .66 + dayK * .3, .47 + dayK * .45);
+    lamp.intensity = 55 * lampK * (1 - dayK * .8);
+    bulb.material.color.setScalar(.15 + .85 * lampK * (1 - dayK * .5)); shade.material.emissiveIntensity = .25 * lampK * (1 - dayK);
+    fill.intensity = 6 * restK * (1 + dayK * .6); fillL.intensity = 9 * restK * (1 + dayK * .4); ttLight.intensity = 3.5 * restK;
+    neonPink.intensity = 5 * neonK * (1 - dayK * .6); neonCyan.intensity = 3.5 * neonK * (1 - dayK * .6);
+    if (fairMat) fairMat.color.setScalar(restK * (1 - dayK * .55));
+    sky.material.color.setScalar(.12 + .88 * restK);
+    renderer.toneMappingExposure = 1.05 + dayK * .12;
+    neon.material.opacity = neonK * (1 - dayK * .4) * (.92 + Math.sin(t * 9) * .02 + (Math.random() < .004 ? -.4 : 0));
 
     renderer.render(scene, camera);
 
