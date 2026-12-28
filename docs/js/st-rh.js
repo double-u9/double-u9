@@ -12,6 +12,9 @@ export const rh = {
     const T = {}; for (const k in C) { T[k] = C[k](); g.add(T[k].g); }
     const { singer, gtr, tall, bass, drum, bear } = T; fur(bear, innerWidth < 700 ? 6 : 8, .030); for (const c of [singer, gtr, tall, bass, drum]) c.g.userData.nomirror = true;
     put(singer.g, .12, .44, -4.98); put(gtr.g, -1.16, .44, -5.02, 0, .22); put(tall.g, 1.16, .44, -5.02, 0, -.2); put(bass.g, 2.12, .44, -5.06, 0, -.40); put(drum.g, 0, .96, -6.65); put(bear.g, -1.5, .06, -2.86, 0, .12);
+    { // warm pools of stage light under the players, so their shadows show
+      const pm = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;void main(){float d=max(0.,1.-length(u));gl_FragColor=vec4(vec3(1.,.36,.20)*.55*d*d*(3.-2.*d),1.);}' });
+      for (const [x, z] of [[.12, -4.9], [-1.16, -4.95], [1.16, -4.95], [2.0, -5.0]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.3).rotateX(-Math.PI / 2), pm); m.position.set(x, .443, z); m.userData.nomirror = true; g.add(m); } }
     const ax = guitar('#d9402a'), bx = guitar('#e8dcc0', true), cx = guitar('#2f7f78'); for (const [c, a] of [[gtr, ax], [tall, cx], [bass, bx]]) { c.b.chest.add(a); c.axe = a; put(a, -.085, -.17, .155, 0, -.16, .38); }
     const m = mic(); g.add(m); put(m, .14, 1.79, -4.70, .5);
     const s1 = sticks(), s2 = sticks(); inHand(drum, 'L', s1, .004, .050, 0, 0, .75); inHand(drum, 'R', s2, .004, .050, 0, 0, .75); const V3 = new THREE.Vector3();
