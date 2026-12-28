@@ -41,12 +41,12 @@ export function inHand(c, side, o, r = .02, a = .052, spin = 0, up = 0, tilt = 0
 /* sitting: hips down, knees bent, feet on the floor */
 export function sit(c, h = .46, spread = .1, fwd = .36) { c.b.hips.position.set(0, h + .09, 0); for (const [s, k] of [['L', 1], ['R', -1]]) { reach(c, s, k * spread, .085, fwd, k * .1, .4, 1, true); hand0(c, s); } }
 /* a soft contact shadow under each shoe, so nobody seems to hover */
-let sole = null; const SG = new THREE.PlaneGeometry(.32, .54).rotateX(-Math.PI / 2);
+let sole = null; const SG = new THREE.PlaneGeometry(.29, .46).rotateX(-Math.PI / 2);
 function hand0(c, s) {
   const H = c.b[s + 'ft']; H.parent.updateWorldMatrix(true, false); H.parent.getWorldQuaternion(q1); c.g.getWorldQuaternion(q2); H.quaternion.copy(q1.invert().multiply(q2));
   sole ||= new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;void main(){float d=length(vec2(max(abs(u.x)-.12,0.)/.88,max(abs(u.y)-.35,0.)/.65));gl_FragColor=vec4(.03,.01,.03,.92*pow(max(0.,1.-d),1.25));}' });
   const k = 'S' + s; if (!c[k]) { c[k] = new THREE.Mesh(SG, sole); c[k].renderOrder = 1; c[k].userData.nomirror = true; c.g.add(c[k]); }
-  H.updateWorldMatrix(true, false); a1.setFromMatrixPosition(H.matrixWorld); c.g.worldToLocal(a1); c[k].position.set(a1.x * 1.03, .006, a1.z + .045); c[k].visible = a1.y < .16;
+  H.updateWorldMatrix(true, false); a1.setFromMatrixPosition(H.matrixWorld); c.g.worldToLocal(a1); c[k].position.set(a1.x * 1.03, .006, a1.z + .028); c[k].visible = a1.y < .16;
 }
 /* the hips come down as far as the stance needs, so both soles stay on the floor */
 export function stand(c, spread = .1, lz = 0, rz = 0, drop = 0) { const w = spread - .088, m = Math.max(lz * lz, rz * rz); c.b.hips.position.y = Math.min(.84 - drop, .115 + Math.sqrt(.5170 - w * w - m)); reach(c, 'L', spread, .085, lz, .1, 0, 1, true); hand0(c, 'L'); reach(c, 'R', -spread, .085, rz, -.1, 0, 1, true); hand0(c, 'R'); }
