@@ -1,7 +1,7 @@
 // Words and links for every stop, also used by the plain list when 3D is not available.
 const U = 'https://double-u9.github.io/', H = 'https://github.com/double-u9/';
 export const DATA = {
-  home: { t: 'Mohammed Firas', k: 'AI engineer', d: 'I build AI that acts, sees and finds, and the apps around it.', s: 'Python · TypeScript · YOLO · CLIP · Ollama · React', c: '#f2b33d', links: [['Email', 'mailto:mohammedfiras9sep@gmail.com'], ['LinkedIn', 'https://www.linkedin.com/in/925-mohammed-firas'], ['GitHub', 'https://github.com/double-u9']] },
+  home: { t: 'Mohammed Firas', k: 'AI engineer', d: 'I build cool things.', s: 'Python · TypeScript · YOLO · CLIP · Ollama · React', c: '#f2b33d', links: [['Email', 'mailto:mohammedfiras9sep@gmail.com'], ['LinkedIn', 'https://www.linkedin.com/in/925-mohammed-firas'], ['GitHub', 'https://github.com/double-u9']] },
   radiohead: { t: 'Radiohead', k: 'Music app', d: 'A fan-made trip through every album, with a live visualizer, synced lyrics and an Android player.', s: 'Android · Web', c: '#ff5436', links: [['Visit', U + 'RADIOHEAD/'], ['Code', H + 'RADIOHEAD']] },
   vi: { t: 'VI', k: 'AI agent in Iraqi Arabic', d: 'A wallet agent that understands Iraqi Arabic, by text or voice, and moves nothing until you slide to confirm.', s: 'JavaScript · SQLite · Ollama · Voice', c: '#2fe0ab', links: [['Visit', U + 'VI/'], ['Code', H + 'VI']] },
   checkmate: { t: 'Checkmate', k: 'Computer vision', d: 'Reads a real chessboard from a camera with YOLOv8 and a ResNet18, then explains the best move.', s: 'Python · YOLO · ResNet18 · Stockfish · TypeScript', c: '#ff4a3d', links: [['Visit', U + 'Checkmate/'], ['Code', H + 'Checkmate']] },
