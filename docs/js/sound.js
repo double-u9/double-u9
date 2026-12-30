@@ -87,6 +87,11 @@ function make(ctx) {
   const amb = A.createGain(), f = A.createBiquadFilter(), n = A.createBufferSource(); amb.gain.value = .012; f.type = 'lowpass'; f.frequency.value = 300; n.buffer = noise; n.loop = true; n.connect(f); f.connect(amb); amb.connect(train); n.start();
 }
 function air(t, d, v, f0, f1, type = 'bandpass') { const n = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); n.buffer = noise; n.loop = true; f.type = type; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .35); g.gain.linearRampToValueAtTime(0, t + d); n.connect(f); f.connect(g); g.connect(train); n.start(t); n.stop(t + d); }
+/* tap sounds go past the music straight to the mix, with a little of the same room */
+let bus0, busA; const last = {};
+function bus() { if (busA !== A) { busA = A; bus0 = A.createGain(); bus0.gain.value = .9; bus0.connect(out); const s = A.createGain(); s.gain.value = .18; bus0.connect(s); s.connect(hall); } return bus0; }
+function chirp(b, t, f0, f1, d, v) { const o = A.createOscillator(), g = A.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + d * 1.7); o.connect(g); g.connect(b); o.start(t); o.stop(t + d * 1.8); }
+function sweep(b, t, d, v, f0, f1, f2) { const n = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(); n.buffer = noise; f.type = 'bandpass'; f.Q.value = 1.3; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d * .5); f.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + d * .45); g.gain.linearRampToValueAtTime(0, t + d); n.connect(f); f.connect(g); g.connect(b); n.start(t); n.stop(t + d + .02); }
 export const audio = {
   wake() { if (on && A.state !== 'running') A.resume(); },
   toggle() { if (!A) make(); on = !on; A.resume(); out.gain.setTargetAtTime(on ? .8 : 0, A.currentTime, .12); if (on) { live = []; change(cur || 'home'); clearInterval(timer); timer = setInterval(pump, 60); pump(); } else { clearInterval(timer); fadeOut(.4); } return on; },
@@ -97,9 +102,23 @@ export const audio = {
     air(t + 1, 2.8, .16, 260, 800, 'lowpass'); for (let i = 0; i < 4; i++) { const q = t + 1.45 + i * .46; thump(train, q, .13, 90, 52, .10); thump(train, q + .11, .10, 84, 50, .10); } change(next || 'home', 1.7);
   },
   arrive() { if (!on) return; const t = A.currentTime + .02; air(t, .6, .09, 1900, 600); hit(train, 'bell', t + .05, 72, .08); hit(train, 'bell', t + .27, 79, .08); },
+  /* small answers to a tap; silent while sound is off */
+  fx(name, test) {
+    if (!test && (!on || !A || A.state !== 'running')) return; const b = bus(), t = A.currentTime + .012, r = .94 + Math.random() * .12; if (!test) { if (t - (last[name] || -1) < .05) return; last[name] = t; }
+    ({
+      pop() { chirp(b, t, 240 * r, 880 * r, .085, .95); hiss(b, t, .14, 3200, .025, 'bandpass', 1); },
+      chime() { [84, 88, 91].forEach((m, i) => hit(b, 'epn', t + i * .075, m, .20 - i * .03)); hit(b, 'bell', t + .15, 96, .035); },
+      boing() { const o = A.createOscillator(), l = A.createOscillator(), k = A.createGain(), g = A.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(150 * r, t); o.frequency.exponentialRampToValueAtTime(330 * r, t + .55); l.frequency.setValueAtTime(17, t); l.frequency.linearRampToValueAtTime(8, t + .6); k.gain.setValueAtTime(95, t); k.gain.linearRampToValueAtTime(4, t + .6); l.connect(k); k.connect(o.frequency); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.75, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + .7); o.connect(g); g.connect(b); o.start(t); l.start(t); o.stop(t + .75); l.stop(t + .75); },
+      whoosh() { sweep(b, t, .55, .42, 320, 2600, 700); },
+      tick() { hiss(b, t, .5, 3900, .02, 'bandpass', 4); hit(b, 'mar', t, 91, .55, .05); },
+      purr() { const n = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), l = A.createOscillator(), k = A.createGain(), v = A.createGain(); n.buffer = noise; n.loop = true; f.type = 'lowpass'; f.frequency.value = 260; f.Q.value = 3; l.type = 'sawtooth'; l.frequency.setValueAtTime(23, t); l.frequency.linearRampToValueAtTime(27, t + .55); l.frequency.linearRampToValueAtTime(21, t + 1.15); k.gain.value = .5; v.gain.value = .5; l.connect(k); k.connect(v.gain); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1.1, t + .18); g.gain.setValueAtTime(1.1, t + .75); g.gain.linearRampToValueAtTime(0, t + 1.2); n.connect(f); f.connect(v); v.connect(g); g.connect(b); n.start(t); l.start(t); n.stop(t + 1.25); l.stop(t + 1.25); low(b, t, 38, 1, .16, 'triangle', 200); },
+      horn() { for (const [q, d] of [[0, .13], [.19, .30]]) for (const m of [65, 69]) hold(b, t + q, m, d, .085, 'square', 1500, .012); },
+      sparkle() { [88, 95, 92, 100, 97, 103].forEach((m, i) => hit(b, 'bell', t + i * .052, m, .19 - i * .014, 9, (i % 2 ? .5 : -.5))); hiss(b, t, .04, 9000, .3); }
+    })[name]?.();
+  },
   place(id) { cur = id; if (on) change(id || 'home'); },
   ids: Object.keys(P),
   /* a piece on its own, faster than real time, for checking */
-  async sheet(id, sec) { const keep = [A, out, master, train, wet, hall, noise, B, live]; const c = new OfflineAudioContext(2, 44100 * sec, 44100); make(c); live = [track(id, 0, .05)]; run(sec); const r = await c.startRendering();[A, out, master, train, wet, hall, noise, B, live] = keep; return r; }
+  async sheet(id, sec) { const keep = [A, out, master, train, wet, hall, noise, B, live]; const c = new OfflineAudioContext(2, 44100 * sec, 44100); make(c); live = []; if (id.startsWith('fx:')) this.fx(id.slice(3), true); else { live = [track(id, 0, .05)]; run(sec); } const r = await c.startRendering();[A, out, master, train, wet, hall, noise, B, live] = keep; return r; }
 };
 document.addEventListener('visibilitychange', () => { if (A && on) document.hidden ? A.suspend() : A.resume(); });
